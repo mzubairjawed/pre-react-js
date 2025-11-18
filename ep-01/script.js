@@ -65,5 +65,99 @@ return sum;
 
 console.log(sum(1,2,3,4,5,));
 
+//function declaration
+function sum(a,b){
+ console.log(a+b);
+}
+sum(1,32)
+
+//Assigning A function into a variable is called Function Ex[ression.
+
+let newFun = function sum(a,b){
+ console.log(a+b);
+}
+newFun(2,3)
+
+//callBack function
+const message = function(callBack){
+  console.log('Are you ready');
+  setTimeout(function(){
+callBack();
+}, 3000);
+}
+
+const callBack = function(){
+console.log('Yes i am ready');
+}
+message(callBack);
+
+//higher order function
+let radius = [1,2,3,4]
+const calculate = function(radiusArray, formula){
+const result = [];
+for (let i = 0; i < radiusArray.length; i++) {
+  const a = formula(radiusArray[i]);
+  result.push(a);
+}
+return  result;
+}
+console.log(calculate(radius, formulaOfArea));
+console.log(calculate(radius, formulaOfCircumference));
+
+
+function formulaOfArea (r) {
+return Math.PI * r * r;
+}
+
+function formulaOfCircumference(r){
+return 2 * Math.PI * 2;
+}
+
+//Arrow function
+
+const multiply = (num1,num2) => num1 * num2
+
+console.log(multiply(2,3));
+
+//Array (map, filter, reduce)
+const array = [10,20,30,40,50]
+console.log(array)
+//Map
+const newArrray = array.map(function(element) {
+  return element *2
+})
+console.log(newArrray);
+
+//Filter
+const arrayfilter = [10,20,30,40,50]
+const newArrrayFilter = arrayfilter.filter((element) => {
+return element >= 30;
+})
+console.log(newArrrayFilter);
+
+//reduce
+const arrayReduce = [10,20,30,40,50]
+const newArrayReduce = arrayReduce.reduce((defualtValue, element) => {
+  return defualtValue + element;
+}, )
+console.log(newArrayReduce);
+
+//Asynchronous Javascript
+const githubAPI = "https://api.github.com/users/mzubairjawed";
+
+const fetchData = async () => {
+  const res = await fetch(githubAPI);
+  const jsonData = await res.json()
+  console.log(jsonData.bio);
+  
+  console.log('ZubairJAwed');
+}
+fetchData();
+
+
+
+
+
+
 
 
